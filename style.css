@@ -1,0 +1,267 @@
+/* ================= SYSTEM RESET ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f8fafc;
+    color: #334155;
+}
+
+/* ================= TOP HEADER BAR ================= */
+.header-bar {
+    background-color: #0b409c;
+    color: white;
+    padding: 15px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    position: fixed; /* Menjaga header tetap di atas */
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    height: 60px; /* Tinggi header ditetapkan */
+}
+
+.header-title {
+    font-weight: bold;
+    font-size: 18px;
+    letter-spacing: 0.5px;
+}
+
+/* ================= MAIN WRAPPER LAYOUT ================= */
+.main-container {
+    display: flex; 
+    margin-top: 60px; /* Memberi ruang agar tidak tertutup oleh header fixed */
+    min-height: calc(100vh - 60px);
+    width: 100%;
+}
+
+/* ================= SIDEBAR KIRI MODERN (FIXED & RAPAT) ================= */
+.sidebar {
+    width: 240px; /* Sedikit dirapatkan agar area konten kanan lebih luas */
+    background-color: #d9e2ec; /* Latar kebiruan soft sesuai mockup */
+    padding: 15px 12px; /* Padding dirapatkan agar menu hemat ruang vertikal */
+    position: fixed; /* Bikin sidebar mengunci dan DIAM di tempat */
+    top: 60px; /* Mulai pas di bawah header */
+    bottom: 0;
+    left: 0;
+    z-index: 999;
+    overflow-y: auto; /* Jika layar gawai pendek, internal sidebar tetap bisa di-scroll */
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Menjaga menu di atas dan profil tetap di paling bawah */
+    border-right: 2px solid #cbd5e1;
+}
+
+.sidebar-menu-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 6px; /* Jarak antar tombol menu diperkecil agar pas */
+}
+
+.menu-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px; /* Ukuran tombol dirapatkan agar tidak memakan banyak tempat */
+    color: #0b409c;
+    text-decoration: none; 
+    font-weight: 600;
+    font-size: 13.5px; /* Font disesuaikan sedikit agar lebih rapi */
+    border-radius: 8px;
+    background-color: white;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.menu-link:hover {
+    background-color: #f1f5f9;
+    color: #1565c0;
+}
+
+.menu-link.active {
+    background-color: #0b409c;
+    color: white;
+}
+
+.nav-icon {
+    font-size: 15px;
+}
+
+
+/* SIDEBAR FOOTER (PAS, TIDAK TERPOTONG) */
+.sidebar-footer {
+    border-top: 1px solid #cbd5e1;
+    padding-top: 12px;
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.user-info-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    margin-bottom: 10px;
+}
+
+.user-avatar {
+    font-size: 18px;
+}
+
+.user-name {
+    color: #1e293b;
+    font-size: 13.5px;
+    font-weight: 700;
+}
+
+.user-status {
+    color: #10b981;
+    font-size: 11.5px;
+    font-weight: 600;
+}
+
+.btn-logout {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    background-color: #ef4444;
+    color: white;
+    padding: 8px 12px; /* Tinggi tombol keluar dirapatkan */
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 13px;
+    width: 100%;
+    transition: background 0.2s;
+}
+
+.btn-logout:hover {
+    background-color: #dc2626;
+}
+
+/* ================= CONTENT AREA SEBELAH KANAN (SCROLLABLE BY DEFAULT) ================= */
+.content {
+    flex-grow: 1; 
+    margin-left: 240px; /* WAJIB SAMA dengan lebar sidebar agar konten tidak tertutup */
+    padding: 35px;
+    background-color: #f8fafc;
+    min-height: calc(100vh - 60px);
+    position: relative; /* Wajib ada agar logo tidak lari keluar panel */
+    z-index: 1;
+}
+
+.page-title {
+    font-size: 24px;
+    color: #0b409c;
+    font-weight: 800;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+/* ================= GRID CARD MANAGEMENT ================= */
+/* ================= GRID CARD MANAGEMENT (KUNCI 3 KE SAMPING) ================= */
+.dashboard-grid {
+    display: grid;
+    /* Mengunci jumlah kolom tepat 3 ke samping */
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 15px; /* Jarak antar kartu (bisa disesuaikan jika ingin lebih rapat) */
+    margin-top: 25px;
+    width: 100%;
+    max-width: 1000px; /* Membatasi lebar total agar kartu proporsional dan tidak terlalu melar */
+}
+
+.card-menu {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;  
+    padding: 16px; /* Padding dalam padat agar seimbang */
+    text-decoration: none;
+    color: #334155;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    
+    /* Sentralisasi isi kartu agar rata tengah */
+    display: flex;
+    flex-direction: column;    
+    align-items: center;       
+    justify-content: center;   
+    text-align: center;         
+}
+
+.card-menu:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 12px -3px rgba(0,0,0,0.08);
+    border-color: #0b409c;
+}
+
+.card-icon {
+    font-size: 26px; /* Ukuran emoji icon proporsional */
+    margin-bottom: 10px;
+}
+
+.card-menu h3 {
+    color: #0b409c;
+    font-size: 15px; 
+    margin-bottom: 6px;
+    font-weight: 700;
+}
+
+.card-menu p {
+    font-size: 12px; 
+    color: #64748b;
+    line-height: 1.4;
+}
+
+/* WATERMARK LOGO LATAR BELAKANG */
+.content::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* Menempatkan tepat di tengah-tengah */
+    width: 600px;                      /* Diperkecil dari 1000px agar pas satu frame layar dashboard */
+    height: 600px;                     
+    background-image: url('batik.png'); /* Panggil file logo Anda di sini */
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    opacity: 0.09;                    /* Disesuaikan tipis (6%) agar teks menu terbaca jelas */
+    z-index: -1;                      /* Menaruh logo di belakang form & tabel */
+    pointer-events: none;             /* Agar tidak bisa diklik secara tidak sengaja */
+}
+
+/* ========================================================================= */
+/* KODE TAMBAHAN BARU: KHUSUS UNTUK MENGUNCI HALAMAN UTAMA (DASHBOARD CARD)  */
+/* ========================================================================= */
+
+/* Pasangkan class ini di tag <body> khusus file index/dashboard utama saja */
+body.dashboard-fix {
+    height: 100vh;
+    overflow: hidden; /* Mengunci total scroll bar luar browser */
+}
+
+body.dashboard-fix .main-container {
+    height: calc(100vh - 60px);
+    min-height: auto;
+}
+
+body.dashboard-fix .content {
+    height: 100%;
+    min-height: auto;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Membuat teks judul dan susunan card berada pas ditengah layar vertikal */
+}
